@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="GAIN — Green Africa Investment Network. Democratizing green investment across Africa through climate-fintech and fractional ownership." />
+  <title>GAIN — Green Africa Investment Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fafef7;
+      background-image: radial-gradient(circle at 25% 40%, rgba(80, 200, 120, 0.03) 0%, rgba(10, 40, 20, 0.01) 100%);
+      font-family: 'DM Sans', sans-serif;
+      color: #132016;
+      line-height: 1.45;
+      scroll-behavior: smooth;
+    }
+
+    /* grain texture overlay */
+    .grain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.2;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .orb-1 { width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(60, 180, 100, 0.2), rgba(30, 100, 60, 0)); top: -20vh; right: -10vw; }
+    .orb-2 { width: 70vh; height: 70vh; background: radial-gradient(circle, rgba(0, 160, 100, 0.12), rgba(0, 80, 50, 0)); bottom: 0; left: -10vw; }
+
+    .grid-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(#2e7d4e10 1px, transparent 1px),
+        linear-gradient(90deg, #2e7d4e10 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* refined container margins — better breathing on both devices */
+    .container { 
+      max-width: 1280px; 
+      margin: 0 auto; 
+      padding: 0 2rem; 
+      position: relative; 
+      z-index: 2; 
+      width: 100%;
+    }
+    
+    /* section spacing with improved rhythm */
+    .section { 
+      padding: 6rem 0; 
+      border-bottom: 1px solid #cfe6d8; 
+      width: 100%;
+      overflow-x: visible;
+      position: relative;
+    }
+    .section:last-of-type { border-bottom: none; }
+    .section:first-of-type { padding-top: 3rem; }
+    
+    .section-header { 
+      margin-bottom: 3.5rem; 
+      width: 100%;
+    }
+    .section-header.center { 
+      text-align: center; 
+    }
+    .section-tag { 
+      font-size: 0.8rem; 
+      text-transform: uppercase; 
+      letter-spacing: 3px; 
+      font-weight: 600; 
+      color: #1e7b4b; 
+      background: #dcfce7; 
+      display: inline-block; 
+      padding: 0.2rem 0.9rem; 
+      border-radius: 40px; 
+      margin-bottom: 1.2rem; 
+    }
+    h1, h2, h3 { font-family: 'Syne', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+    h2 { font-size: 2.8rem; margin-bottom: 1rem; line-height: 1.2; }
+    .gradient-text { background: linear-gradient(135deg, #0f5c3a, #20b86f); background-clip: text; -webkit-background-clip: text; color: transparent; }
+    .btn { 
+      display: inline-flex; 
+      align-items: center; 
+      justify-content: center; 
+      padding: 0.8rem 2rem; 
+      border-radius: 60px; 
+      font-weight: 600; 
+      transition: 0.2s; 
+      text-decoration: none; 
+      font-size: 1rem; 
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-primary { background: #0f5c3a; color: white; border: 1px solid #1f754b; box-shadow: 0 8px 16px -6px rgba(20, 80, 40, 0.2); }
+    .btn-primary:hover { background: #1a754a; transform: translateY(-2px); }
+    .btn-ghost { background: transparent; border: 1px solid #2c8e5e; color: #155d3a; }
+    .btn-ghost:hover { background: #e9f9f0; border-color: #155d3a; }
+
+    /* header - refined */
+    .site-header { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      padding: 1.5rem 2rem; 
+      max-width: 1400px; 
+      margin: 0 auto; 
+      position: relative; 
+      z-index: 20; 
+    }
+    .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem; color: #0a2f1f; }
+    .logo-mark { background: #0f5c3a; color: white; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; transform: rotate(5deg); }
+    .nav { display: flex; gap: 1.8rem; align-items: center; }
+    .nav a { text-decoration: none; font-weight: 500; color: #1e3a2f; transition: color 0.2s; }
+    .nav a:hover { color: #0f5c3a; }
+    .nav-cta { background: #0f5c3a; color: white !important; padding: 0.5rem 1.2rem; border-radius: 50px; }
+    .nav-cta:hover { background: #1a754a; transform: translateY(-2px); }
+    .menu-toggle { display: none; background: none; border: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .menu-toggle span { width: 24px; height: 2px; background: #0f5c3a; transition: 0.2s; }
+
+    /* hero redesign - asymmetric grid */
+    .hero { 
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      align-items: center;
+      gap: 3rem;
+      padding: 2rem 2rem 5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .hero-content { max-width: 100%; }
+    .eyebrow { font-size: 0.9rem; letter-spacing: 3px; color: #1b7a49; margin-bottom: 1rem; font-weight: 600; }
+    h1 { font-size: 4rem; line-height: 1.15; margin-bottom: 1.5rem; }
+    .hero-lead { font-size: 1.2rem; color: #2c4a3b; max-width: 90%; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .hero-stats { display: flex; gap: 2.5rem; }
+    .stat-value { font-size: 2rem; font-weight: 800; display: block; color: #0f5c3a; line-height: 1.2; }
+    .stat-label { font-size: 0.85rem; font-weight: 500; }
+    .hero-visual { position: relative; min-height: 380px; }
+    .network-card { position: relative; background: rgba(255,255,240,0.7); backdrop-filter: blur(12px); border-radius: 64px; padding: 2rem; border: 1px solid rgba(70, 170, 110, 0.3); box-shadow: 0 25px 40px -15px rgba(0,0,0,0.12); height: 100%; min-height: 360px; }
+    .network-node { position: absolute; background: white; border-radius: 40px; padding: 8px 16px; font-weight: 600; box-shadow: 0 8px 18px rgba(0,0,0,0.05); border: 1px solid #cef0df; font-size: 0.9rem; }
+    .center { top: 50%; left: 50%; transform: translate(-50%, -50%); background: #0f5c3a; color: white; border: none; padding: 12px 24px; font-size: 1.1rem; }
+    .n1 { top: 15px; left: 20px; }
+    .n2 { top: 15px; right: 30px; }
+    .n3 { bottom: 60px; left: -5px; }
+    .n4 { bottom: 15px; right: 20px; }
+    .n5 { top: 60px; left: 70px; }
+    .network-lines { width: 100%; height: 100%; position: absolute; top: 0; left: 0; opacity: 0.25; pointer-events: none; }
+
+    /* pillars grid improved */
+    .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .pillar-card { background: rgba(255,255,250,0.85); backdrop-filter: blur(4px); padding: 2rem; border-radius: 2rem; border: 1px solid #d9f0e6; transition: all 0.25s ease; }
+    .pillar-card:hover { transform: translateY(-4px); border-color: #9fd4bb; background: white; }
+    .pillar-icon { font-size: 2.4rem; margin-bottom: 1rem; color: #1f754b; }
+
+    /* problem split refined */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .problem-list { list-style: none; margin-top: 1.8rem; }
+    .problem-list li { margin-bottom: 1rem; padding-left: 1.6rem; position: relative; font-weight: 500; }
+    .problem-list li::before { content: "🌱"; position: absolute; left: -4px; top: -1px; font-size: 1.2rem; }
+    .gap-diagram { background: linear-gradient(145deg, #eef6f1, #e2f0e9); border-radius: 2.5rem; padding: 2rem; text-align: center; box-shadow: 0 12px 20px -12px rgba(0,0,0,0.05); }
+    .gap-side { display: inline-block; width: 42%; vertical-align: middle; }
+    .gap-bars span { display: inline-block; width: 20px; background: #308b60; margin: 0 5px; height: calc(var(--h) * 0.8rem); border-radius: 20px; transition: all 0.2s; }
+    .gap-bridge { display: inline-block; width: 12%; font-weight: 800; font-size: 1.2rem; color: #0f5c3a; }
+    .muted span { background: #bdd9cc; }
+
+    /* capital section - redesigned */
+    .capital-hero-stat { 
+      background: linear-gradient(110deg, #eefaf3, #d1f259);
+      border-radius: 3rem; 
+      padding: 2.5rem; 
+      text-align: center; 
+      margin: 2rem 0; 
+      width: 100%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .capital-hero-value { font-size: 4rem; font-weight: 800; display: block; color: #126e45; line-height: 1; }
+    .region-tabs { 
+      display: flex; 
+      gap: 0.75rem; 
+      margin-bottom: 2rem; 
+      flex-wrap: wrap;
+      justify-content: center;
+      border-bottom: none;
+    }
+    .region-tab { 
+      background: #f0faf4; 
+      border: none; 
+      padding: 0.7rem 1.8rem; 
+      font-weight: 600; 
+      cursor: pointer; 
+      border-radius: 60px; 
+      transition: 0.2s; 
+      color: #2c5a45; 
+      font-family: inherit;
+    }
+    .region-tab.active { background: #0f5c3a; color: white; box-shadow: 0 6px 12px -8px rgba(0,0,0,0.15); }
+    .region-panel { display: none; animation: fade 0.3s ease; width: 100%; }
+    .region-panel.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .stat-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+      gap: 1.8rem; 
+      margin: 2rem 0; 
+      width: 100%;
+    }
+    .stat-card { 
+      background: white; 
+      border-radius: 1.8rem; 
+      padding: 1.6rem; 
+      border: 1px solid #d5ede1;
+      transition: 0.2s;
+    }
+    .stat-card:hover { border-color: #9bcbb3; transform: translateY(-2px); }
+    .stat-card-value { font-size: 2rem; font-weight: 800; display: block; color: #0f5c3a; margin-bottom: 0.25rem; }
+    .stat-card.highlight { background: #f1fef7; border-left: 5px solid #0f5c3a; }
+    .allocation-block { background: #fbfefc; border-radius: 2rem; padding: 2rem; margin-top: 2rem; border: 1px solid #e0efe6; }
+    .allocation-row { display: flex; align-items: center; gap: 1.2rem; margin: 1.2rem 0; flex-wrap: wrap; }
+    .allocation-name { min-width: 280px; font-weight: 600; flex: 1; }
+    .allocation-track { flex: 2; height: 12px; background: #e0f0e8; border-radius: 20px; overflow: hidden; min-width: 160px; }
+    .allocation-fill { height: 100%; width: var(--w); background: #1f9b64; border-radius: 20px; }
+    .allocation-fill.idle { background: #aaccbb; }
+    .allocation-fill.mixed { background: #f4b942; }
+    .allocation-fill.gain { background: #0f5c3a; }
+    .capital-callout { background: linear-gradient(120deg, #c9f0df, #dcfae9); padding: 2.5rem; border-radius: 2.5rem; margin: 2rem 0; text-align: center; }
+
+    /* solution flow redesigned with flex and subtle cards */
+    .solution-flow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin: 2.5rem 0; align-items: stretch; }
+    .flow-step { background: #fafefa; border-radius: 2rem; padding: 1.8rem; flex: 1; min-width: 200px; text-align: center; transition: 0.2s; border: 1px solid #d4ecd9; }
+    .flow-step:hover { transform: translateY(-3px); background: white; border-color: #aad8bc; }
+    .flow-num { font-size: 2.2rem; font-weight: 800; color: #1b7a49; }
+    .model-cards { display: flex; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .model-card { background: white; border-radius: 2rem; padding: 2rem; flex: 1; border: 1px solid #ceecd9; transition: 0.2s; }
+    .model-card:hover { box-shadow: 0 12px 24px -12px rgba(0,0,0,0.08); }
+
+    /* timeline enhanced */
+    .timeline { list-style: none; margin-top: 2rem; display: grid; gap: 1.5rem; }
+    .timeline li { display: flex; gap: 1.5rem; align-items: flex-start; background: rgba(255,255,250,0.5); padding: 1rem; border-radius: 1.5rem; }
+    .timeline-step { background: #0f5c3a; color: white; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 60px; font-weight: 800; flex-shrink: 0; }
+
+    /* sector chips responsive */
+    .sector-grid { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 2.5rem; }
+    .sector-chip { background: #eefaf3; padding: 0.8rem 1.8rem; border-radius: 80px; font-weight: 600; border: 1px solid #b9e1ce; transition: 0.15s; cursor: default; }
+
+    /* future redesigned grid */
+    .future-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+    .future-col { background: #fafff8; border-radius: 2rem; padding: 2rem; border: 1px solid #e0f0e5; }
+    .vision-layers { margin-top: 1.5rem; }
+    .vision-layer { background: white; padding: 0.8rem 1.2rem; margin-bottom: 0.8rem; border-radius: 60px; border-left: 5px solid #20b86f; font-weight: 500; }
+
+    /* join card improved */
+    .join-card { background: #0f2c1e; color: white; border-radius: 3rem; padding: 3.5rem 2.5rem; text-align: center; }
+    .join-tags { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin: 1.8rem 0; }
+    .join-tags span { background: #2b5e43; padding: 0.5rem 1.4rem; border-radius: 60px; font-weight: 500; }
+    .closing-quote { font-size: 1.2rem; font-style: italic; border-top: 1px solid #367a58; padding-top: 1.8rem; margin: 1.8rem 0; }
+
+    /* footer */
+    .site-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 2rem 2rem; background: #e3f3ea; margin-top: 3rem; gap: 1.5rem; border-radius: 2rem 2rem 0 0; }
+
+    /* RESPONSIVE REFINEMENTS — MOBILE FIRST, DESKTOP ENHANCED */
+    @media (max-width: 1100px) {
+      .container { padding: 0 1.5rem; }
+      .hero { gap: 2rem; }
+      h1 { font-size: 3.2rem; }
+    }
+
+    @media (max-width: 900px) {
+      .nav { 
+        display: none; 
+        flex-direction: column; 
+        background: rgba(255, 255, 250, 0.98);
+        backdrop-filter: blur(16px);
+        position: absolute; 
+        top: 75px; 
+        left: 1rem;
+        right: 1rem;
+        width: auto;
+        padding: 1.8rem; 
+        gap: 1.2rem; 
+        border-radius: 32px;
+        border: 1px solid #cbe6db;
+        box-shadow: 0 25px 35px -12px rgba(0,0,0,0.15);
+        z-index: 30;
+      }
+      .nav.show { display: flex; }
+      .menu-toggle { display: flex; }
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 1rem 1.5rem 3rem; }
+      .hero-lead { max-width: 100%; margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      h1 { font-size: 2.8rem; }
+      h2 { font-size: 2rem; }
+      .section { padding: 4rem 0; }
+      .split { grid-template-columns: 1fr; gap: 2rem; }
+      .pillar-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+      .stat-grid { grid-template-columns: 1fr; }
+      .capital-hero-value { font-size: 2.8rem; }
+      .allocation-name { min-width: 100%; }
+      .allocation-track { flex: 1; width: 100%; }
+      .solution-flow { flex-direction: column; gap: 1rem; }
+      .flow-arrow { display: none; }
+      .region-tabs { justify-content: center; }
+      .site-header { padding: 1.2rem 1.5rem; }
+    }
+
+    @media (max-width: 680px) {
+      .container { padding: 0 1.2rem; }
+      .section { padding: 3rem 0; }
+      h1 { font-size: 2rem; line-height: 1.2; }
+      h2 { font-size: 1.6rem; }
+      .hero-lead { font-size: 1rem; }
+      .section-tag { font-size: 0.7rem; }
+      .stat-card { padding: 1rem; }
+      .capital-callout { padding: 1.5rem; }
+      .join-card { padding: 2rem 1.5rem; }
+      .gap-diagram { padding: 1rem; }
+      .gap-bars span { width: 10px; margin: 0 3px; }
+      .allocation-row { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .timeline li { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .timeline-step { width: 36px; height: 36px; font-size: 0.9rem; }
+      .site-footer { flex-direction: column; text-align: center; }
+    }
+
+    /* additional touches */
+    .btn-lg { padding: 1rem 2.2rem; font-size: 1.1rem; }
+    .section-intro.narrow { max-width: 780px; margin-left: auto; margin-right: auto; color: #2a4a3a; }
+    .region-insight { margin-top: 1.2rem; padding: 1rem; background: #f9fefb; border-radius: 1.2rem; border-left: 4px solid #2e9b64; }
+    details { margin-top: 1rem; font-size: 0.85rem; color: #4f6b5e; }
+  </style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="orb orb-1" aria-hidden="true"></div>
+<div class="orb orb-2" aria-hidden="true"></div>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-header" id="top">
+  <a href="#top" class="logo">
+    <span class="logo-mark">G</span>
+    <span class="logo-text">GAIN</span>
+  </a>
+  <nav class="nav" id="mainNav" aria-label="Main">
+    <a href="#vision">Vision</a>
+    <a href="#problem">Problem</a>
+    <a href="#capital">Capital</a>
+    <a href="#solution">Solution</a>
+    <a href="#how">How it works</a>
+    <a href="#sectors">Sectors</a>
+    <a href="#future">Future</a>
+    <a href="#join" class="nav-cta">Join us</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Green Africa Investment Network</p>
+      <h1>Democratize <span class="gradient-text">green investment</span> across Africa</h1>
+      <p class="hero-lead">A climate-fintech platform where everyday people collectively finance vetted sustainable projects — bridging the capital gap and the public participation divide.</p>
+      <div class="hero-actions">
+        <a href="#solution" class="btn btn-primary">Explore the model</a>
+        <a href="#join" class="btn btn-ghost">Build with us</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-value">7</span><span class="stat-label">Step investment flow</span></div>
+        <div class="stat"><span class="stat-value">9+</span><span class="stat-label">Green sectors</span></div>
+        <div class="stat"><span class="stat-value">∞</span><span class="stat-label">Fractional access</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="network-card">
+        <div class="network-node center">GAIN</div>
+        <div class="network-node n1">VC</div>
+        <div class="network-node n2">Crowd</div>
+        <div class="network-node n3">Climate</div>
+        <div class="network-node n4">Digital</div>
+        <div class="network-node n5">Community</div>
+        <svg class="network-lines" viewBox="0 0 320 320"><line x1="160" y1="160" x2="160" y2="40" stroke="#1f754b" stroke-width="1.5"/><line x1="160" y1="160" x2="280" y2="90" stroke="#1f754b" stroke-width="1.5"/><line x1="160" y1="160" x2="290" y2="200" stroke="#1f754b" stroke-width="1.5"/><line x1="160" y1="160" x2="200" y2="290" stroke="#1f754b" stroke-width="1.5"/><line x1="160" y1="160" x2="60" y2="250" stroke="#1f754b" stroke-width="1.5"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pillars" id="vision">
+    <div class="container">
+      <div class="section-header"><span class="section-tag">01 — Vision</span><h2>Africa’s green transition needs <em>everyone</em> in the room</h2><p class="section-intro">Africa is entering a new economic era driven by sustainability, digital finance, climate innovation, and green industrialization. Opportunities are emerging in renewable energy, green hydrogen, electric mobility, carbon markets, and clean infrastructure — yet access to capital remains the bottleneck.</p></div>
+      <div class="pillar-grid"><article class="pillar-card"><div class="pillar-icon">◇</div><h3>Venture capital</h3><p>Rigorous deal flow and equity structures for scalable green ventures.</p></article><article class="pillar-card"><div class="pillar-icon">◈</div><h3>Crowdfunding</h3><p>Collective capital from many small contributors toward shared outcomes.</p></article><article class="pillar-card"><div class="pillar-icon">◎</div><h3>Climate finance</h3><p>Impact-aligned capital tied to measurable environmental returns.</p></article><article class="pillar-card"><div class="pillar-icon">▣</div><h3>Fractional investing</h3><p>Digital units so retail investors can participate from KES 1,000 upward.</p></article><article class="pillar-card"><div class="pillar-icon">⬡</div><h3>Digital finance</h3><p>Mobile-first rails aligned with Africa’s digital money ecosystems.</p></article><article class="pillar-card"><div class="pillar-icon">◉</div><h3>Community ownership</h3><p>Citizens co-owning the infrastructure that shapes their sustainable future.</p></article></div>
+    </div>
+  </section>
+
+  <section class="section problem" id="problem">
+    <div class="container split">
+      <div class="split-content"><span class="section-tag">02 — Problem</span><h2>The financing gap meets a participation gap</h2><p>Thousands of promising green startups and infrastructure projects fail to scale due to limited investment capital. Meanwhile, retail investors lack access to high-impact private opportunities — climate investments stay reserved for institutions and wealthy players.</p><ul class="problem-list"><li>Green infrastructure ownership concentrated among few large players</li><li>Many Africans excluded from wealth creation in the green economy</li><li>A disconnect between <strong>green innovation</strong> and <strong>public participation</strong></li><li>Trillions in domestic savings sit in deposits &amp; pensions — largely outside green assets (<a href="#capital">see the data</a>)</li></ul></div>
+      <div class="split-visual"><div class="gap-diagram"><div class="gap-side gap-innovation"><span class="gap-label">Green innovation</span><div class="gap-bars"><span style="--h:85%"></span><span style="--h:70%"></span><span style="--h:90%"></span><span style="--h:75%"></span></div></div><div class="gap-bridge"><span>GAIN</span></div><div class="gap-side gap-public"><span class="gap-label">Public capital</span><div class="gap-bars muted"><span style="--h:25%"></span><span style="--h:18%"></span><span style="--h:30%"></span><span style="--h:22%"></span></div></div></div></div>
+    </div>
+  </section>
+
+    <section class="section opportunity" id="opportunity">
+    <div class="container split">
+      <div class="split-content"><span class="section-tag">03 — The opportunity</span>
+        <h2>Trillions saved — little reaching green growth</h2>
+        <p class="section-intro narrow">Africa holds vast pools of household and institutional savings in banks, pensions, insurance, and mobile wallets. GAIN redirects idle capital toward productive green assets — starting with retail participation.</p>
+      </div>
+      <div class="capital-hero-stat">
+        <span class="capital-hero-value">~$4T</span>
+        <span class="capital-hero-label">Estimated managed domestic financial assets across Africa</span>
+      </div>
+      <div class="region-tabs" role="tablist">
+        <button type="button" class="region-tab active" data-tab="kenya">Kenya</button>
+        <button type="button" class="region-tab" data-tab="ea">East Africa</button>
+        <button type="button" class="region-tab" data-tab="africa">Africa</button>
+      </div>
+      <div class="region-panels">
+        <div class="region-panel active" id="panel-kenya">
+          <div class="stat-grid">
+            <div class="stat-card"><span class="stat-card-value">KSh 5.81T</span><span class="stat-card-label">Bank customer deposits</span><p class="stat-card-note">Kenya banking sector, 2024.</p></div>
+            <div class="stat-card highlight"><span class="stat-card-value">KSh 2.81T</span><span class="stat-card-label">Pension &amp; retirement AUM</span><p class="stat-card-note">RBA, Dec 2025 (+25% YoY).</p></div>
+            <div class="stat-card"><span class="stat-card-value">68%</span><span class="stat-card-label">Adults who save or deposit</span><p class="stat-card-note">FinAccess 2024.</p></div>
+            <div class="stat-card"><span class="stat-card-value">&lt;10%</span><span class="stat-card-label">Pension allocation to productive assets</span></div>
+          </div>
+          <div class="allocation-block"><h3>Where Kenya’s formal savings tend to sit</h3><div class="allocation-row"><span class="allocation-name">Pension &amp; NSSF → government bonds</span><div class="allocation-track"><div class="allocation-fill idle" style="--w:75%"></div></div><span class="allocation-pct">~70–80%</span></div><div class="allocation-row"><span class="allocation-name">Retail access to vetted green private equity</span><div class="allocation-track"><div class="allocation-fill gain" style="--w:4%"></div></div><span class="allocation-pct">&lt;5%</span></div></div>
+        </div>
+        <div class="region-panel" id="panel-ea">
+          <div class="stat-grid"><div class="stat-card"><span class="stat-card-value">40%</span><span class="stat-card-label">SSA adults with mobile money</span></div><div class="stat-card highlight"><span class="stat-card-value">23%</span><span class="stat-card-label">Save via mobile accounts</span></div><div class="stat-card"><span class="stat-card-value">18M+</span><span class="stat-card-label">Savings group members</span></div></div>
+          <p class="region-insight">East Africa leads the world in digital finance inclusion — yet these pools mainly function as payments, not citizen capital for climate infrastructure.</p>
+        </div>
+        <div class="region-panel" id="panel-africa">
+          <div class="stat-grid"><div class="stat-card highlight"><span class="stat-card-value">US$600B+</span><span class="stat-card-label">Pension &amp; collective AUM</span></div><div class="stat-card"><span class="stat-card-value">US$1.1T+</span><span class="stat-card-label">Long-term institutional capital</span></div><div class="stat-card"><span class="stat-card-value">60–90%</span><span class="stat-card-label">Pension assets in govt bonds</span></div></div>
+          <div class="allocation-block"><h3>Underutilization pattern</h3><div class="allocation-row"><span class="allocation-name">Institutional savings in govt securities</span><div class="allocation-track"><div class="allocation-fill idle" style="--w:70%"></div></div><span class="allocation-pct">60–90%</span></div><div class="allocation-row"><span class="allocation-name">Pension allocation to infrastructure &amp; private credit</span><div class="allocation-track"><div class="allocation-fill gain" style="--w:8%"></div></div><span class="allocation-pct">&lt;10%</span></div></div>
+        </div>
+      </div>
+      <aside class="capital-callout"><h3>Why GAIN fits this moment</h3><p>The capital exists — in M-Pesa balances, SACCO deposits, pension pots. What’s missing is a regulated, transparent bridge from small tickets to vetted green deals.</p><a href="#solution" class="btn btn-primary">See how GAIN deploys it</a></aside>
+      <details><summary>Research sources &amp; notes</summary><ul><li>Retirement Benefits Authority (RBA)</li><li>Kenya Bankers Association 2025</li><li>FinAccess / FSD Kenya</li></ul></details>
+    </div>
+  </section>
+
+  <section class="section Solution" id="solution">
+    <div class="container split">
+      <div class="split-content"><span class="section-tag">04 — Solution</span><h2>A digital green investment marketplace</h2><p class="section-intro narrow">GAIN identifies, evaluates, negotiates, and onboards promising green projects — then fractionalizes stakes so everyday investors can co-own Africa’s sustainable future.</p>
+      </div>
+      </section>
+  <section class="section solution" id="solution"><div class="container"><div class="section-header center"></div><div class="solution-flow"><div class="flow-step"><span class="flow-num">01</span><h3>Source &amp; vet</h3><p>Projects pitch to investment committee.</p></div><div class="flow-arrow" style="font-size:1.8rem;">→</div><div class="flow-step"><span class="flow-num">02</span><h3>Structure the deal</h3><p>GAIN invests KES 10M for 10% equity.</p></div><div class="flow-arrow" style="font-size:1.8rem;">→</div><div class="flow-step"><span class="flow-num">03</span><h3>Fractionalize</h3><p>Digital units from KES 1,000.</p></div></div><div class="model-cards"><div class="model-card"><h3>Fractional ownership</h3><p>Investments structured into small digital units purchased by retail investors.</p><div class="unit-demo" style="background:#eef5f0; border-radius:1.5rem; padding:1rem; margin-top:1rem;"><div>10% · KES 10M → 10,000 units of KES 1,000</div></div></div><div class="model-card"><h3>SPV structure</h3><p>Special Purpose Vehicles per project hold negotiated equity. Retail investors buy SPV units.</p><ul style="margin-top:1rem; padding-left:1.2rem;"><li>Simplified governance</li><li>Transparent return distribution</li></ul></div></div></div></section>
+
+  <section class="section how" id="how"><div class="container"><div class="section-header"><span class="section-tag">05 — How it works</span><h2>Seven steps from project to returns</h2></div><ul class="timeline"><li><span class="timeline-step">1</span><div><h3>Project sourcing</h3><p>Green startups and infrastructure projects apply.</p></div></li><li><span class="timeline-step">2</span><div><h3>Due diligence</h3><p>Financial, market, climate impact assessment.</p></div></li><li><span class="timeline-step">3</span><div><h3>Deal structuring</h3><p>GAIN negotiates investment terms.</p></div></li><li><span class="timeline-step">4</span><div><h3>SPV &amp; fractionalization</h3><p>Opportunity structured into smaller investment units.</p></div></li><li><span class="timeline-step">5</span><div><h3>Investor participation</h3><p>Retail investors invest through GAIN platform.</p></div></li><li><span class="timeline-step">6</span><div><h3>Monitoring &amp; impact</h3><p>Financial and environmental metrics tracked.</p></div></li><li><span class="timeline-step">7</span><div><h3>Returns distribution</h3><p>Returns distributed proportionally.</p></div></li></ul></div></section>
+  
+   <section class="section Solution" id="solution">
+    <div class="container split">
+      <div class="split-content"><span class="section-tag">06 — Sectors</span><h2>Where green capital flows</h2>
+      </div>
+      </section>
+  <section class="section sectors" id="sectors"><div class="container"><div class="section-header center"></div><div class="sector-grid"><span class="sector-chip">Green hydrogen</span><span class="sector-chip">Electric mobility</span><span class="sector-chip">Circular economy</span><span class="sector-chip">Renewable energy</span><span class="sector-chip">Carbon capture</span><span class="sector-chip">Clean cooking</span><span class="sector-chip">Biofuels</span><span class="sector-chip">Sustainable agriculture</span><span class="sector-chip">Climate infrastructure</span></div></div></section>
+
+  <section class="section future" id="future"><div class="container"><div class="section-header"><span class="section-tag">07 — Future</span><h2>Why this matters — and where we’re headed</h2></div><div class="future-grid"><div class="future-col"><h3>Africa’s advantage</h3><ul style="margin-top:1rem; margin-left:1rem;"><li>Massive climate opportunities</li><li>Growing digital finance ecosystems</li><li>Strong mobile money adoption</li><li>Young population seeking investment access</li></ul></div><div class="future-col"><h3>Long-term vision</h3><div class="vision-layers"><div class="vision-layer">Climate investment infrastructure</div><div class="vision-layer">Green investment exchange</div><div class="vision-layer">Citizen ownership of green infrastructure</div></div></div></div></div></section>
+
+  <section class="section join" id="join"><div class="container"><div class="join-card"><span class="section-tag">08 — Current stage</span><h2>More than an app — a movement in design</h2><p>GAIN is at the conceptual and ecosystem design stage. We’re building the founding team, refining investment structure, exploring regulatory pathways, and validating the model.</p><p class="join-looking" style="margin-top:1rem;">We’re looking for visionaries passionate about:</p><div class="join-tags"><span>Fintech</span><span>Climate innovation</span><span>Investment systems</span><span>African development</span></div><blockquote class="closing-quote">GAIN enables Africans to collectively build and own the continent’s green future — unlocking citizen-driven climate investment.</blockquote><a href="mailto:hello@gain.africa" class="btn btn-primary btn-lg">Get in touch</a></div></div></section>
+</main>
+
+<footer class="site-footer"><a href="#top" class="logo"><span class="logo-mark">G</span><span>GAIN</span></a><p>Green Africa Investment Network — Concept</p><nav class="footer-nav"><a href="#vision">Vision</a><a href="#problem">Problem</a><a href="#capital">Capital</a><a href="#solution">Solution</a><a href="#how">How it works</a><a href="#join">Join</a></nav></footer>
+
+<script>
+  (function() {
+    const menuToggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('mainNav');
+    if (menuToggle && nav) {
+      menuToggle.addEventListener('click', () => {
+        const expanded = menuToggle.getAttribute('aria-expanded') === 'true' ? false : true;
+        nav.classList.toggle('show');
+        menuToggle.setAttribute('aria-expanded', expanded);
+      });
+    }
+    const tabs = document.querySelectorAll('.region-tab');
+    const panels = { kenya: document.getElementById('panel-kenya'), ea: document.getElementById('panel-ea'), africa: document.getElementById('panel-africa') };
+    function activateTab(tabId) {
+      document.querySelectorAll('.region-tab').forEach(t => t.classList.remove('active'));
+      const newTab = document.querySelector(`.region-tab[data-tab="${tabId}"]`);
+      if (newTab) newTab.classList.add('active');
+      Object.keys(panels).forEach(key => { if (panels[key]) panels[key].classList.remove('active'); });
+      if (panels[tabId]) panels[tabId].classList.add('active');
+    }
+    tabs.forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        const tabId = tab.getAttribute('data-tab');
+        if (tabId === 'kenya') activateTab('kenya');
+        else if (tabId === 'ea') activateTab('ea');
+        else if (tabId === 'africa') activateTab('africa');
+      });
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const hash = this.getAttribute('href');
+        if (hash === '#') return;
+        const target = document.querySelector(hash);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+          if (nav && nav.classList.contains('show')) { nav.classList.remove('show'); if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false'); }
+        }
+      });
+    });
+    if (window.location.hash) { const el = document.querySelector(window.location.hash); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100); }
+  })();
+</script>
+</body>
+</html>
